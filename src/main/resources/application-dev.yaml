@@ -1,0 +1,5 @@
+welcome:
+  content: "Welcome to Spring Boot!"
+spring:
+  config:
+    import: conf/dev/datasource.yaml

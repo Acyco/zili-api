@@ -1,5 +1,35 @@
 spring:
   application:
     name: zili
+    mvc :
+      throw-exception-if-no-handler-found: true
+    web:
+      resources:
+        add-mappings: true
+
+
 server:
   port: 6127
+  servlet:
+    encoding:
+      force: true
+      charset: UTF-8
+welcome:
+  content: "欢迎来到Zili"
+logging:
+  file:
+    path: logs
+  level:
+    root: INFO
+  pattern:
+    console: "%red(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} [%X{traceId}]%m%n}"
+#    console: "%red(%d{yyyy-MM-dd HH:mm:ss}) {faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta}"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} ${LOG_LEVEL_PATTERN:-%5p} ${PID:- } --- [%t] %-40.40logger{39} : [%X{traceId}]%m%n"
+
+
+zili:
+  access-log:
+    include-headers: false
+    include-payload: true
+    include-response: false
+    include-query-string: true
